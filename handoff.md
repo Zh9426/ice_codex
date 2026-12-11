@@ -3,7 +3,7 @@
 - ICE_AG 的独立根提交 `8f082c5` 与本仓库 `778b0c9` 的 Git 树一致。以该快照合并 ICE_AG `2507edb`，保留两边提交和交接记录。Profile 1 驱动、12 套台架预设、D1–D7 诊断脚本与历史日志见 [更新公告](CHANGELOG.md#2026-12-11--同步-ice_ag-主分支)。另保留 11 月 27 日的四驱动对比，其 ICE_AG 样本固定在旧提交 `88dc3fa2`。
 - 指定手册的 F 盘路径在本机不可访问。本次使用 `tmp/pdfs/` 的本机提取文本核对 D00108 Rev. L §1.4 p. 8、D00109 Rev. D §4.5 p. 9、D00107 Rev. K §4.4.1 p. 30、D00163 Rev. K §12.2.3 pp. 101–102。历史报告另有随包手册 Rev. L / E 的引用。手册文本和厂商工具目录 `VantageNXT-2.3.2-p2/` 跨电脑可能不可用。
 - 既有 Simulator 和空载实机结果按原日志归档。带载复阻抗、探头温升、声压和固化阈值仍为 unknown。35 V 为记录的电压上限字段，带载能力与探头安全额定仍待验证。
-- 本机 MATLAB R2024b 启动遇到 MathWorks 许可服务通信错误 5201，离线回归暂无新结果。恢复许可服务后，可在独立 MATLAB 进程运行 `tests/test_all64_high_power_p1.m` 与 `tests/test_original_txonly_35v.m`。
+- 本机 MATLAB R2024b 初次启动报许可服务通信错误 5201，使用独立临时目录和首选项目录后成功。分别在独立进程运行 `tests/test_all64_high_power_p1.m`、`tests/test_original_txonly_35v.m`，两项各通过 1/1。共用进程会让前一项留下的 `Receive` 干扰旧版测试。厂商 Java HAL 未启用，`computeTWWaveform` 检查跳过，本轮未运行 VSX 或硬件。
 
 # 2026-12-10（续 3）：实测 B3_1s `TPC(1).highVoltageLimit = 35 V` 与 Profile 1 限压机理核清
 

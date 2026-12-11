@@ -4,7 +4,7 @@
 
 **已同步。** 合并 ICE_AG `2507edb`，引入 [Profile 1 全 64 元驱动](docs/verasonics/all64_high_power_driver_2026-11-23.md)、[12 套短时和 60 s 台架预设](verasonics/curing_mode/bench_presets/README.md)、[D1–D7 诊断脚本](verasonics/curing_mode/diagnostics/README.md)和 [Simulator 及空载实机记录](docs/verasonics/bench_simulator_test_2026-12-09.md)。频率以 MHz、PRI 以 μs、电压以 V 记录。20 mm 焦深为 assumed，50 Ω 为未标定占位。同步沿用 Vantage NXT 脚本和原始日志。
 
-**本轮核验。** 已核对 32 个同步文件。新增交接文字通过空白检查，原始台架日志与原版成像脚本中的 5 处行尾空格随源仓库保留。MATLAB R2024b 启动遇到 MathWorks 许可服务通信错误 5201，离线回归暂无新结果。
+**本轮核验。** 已核对 32 个同步文件。新增交接文字通过空白检查，原始台架日志与原版成像脚本中的 5 处行尾空格随源仓库保留。MATLAB R2024b 在隔离环境启动后，Profile 1 与原版纯发射的离线构建测试在各自进程中均通过。Profile 1 测试因厂商 Java HAL 未启用，跳过 `computeTWWaveform` 检查。
 
 **尚待验证。** 带载高压、60 s 带载运行、声压、温升及固化仍缺少验证。源报告中的空载限压字段仅适用于记录的测试状态。手册版本及本机依赖见 [交接记录](handoff.md)。
 
