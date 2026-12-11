@@ -1,3 +1,97 @@
+# 2026-12-11：同步 ICE_AG 主分支
+
+- ICE_AG 的独立根提交 `8f082c5` 与本仓库 `778b0c9` 的 Git 树一致。以该快照合并 ICE_AG `2507edb`，保留两边提交和交接记录。Profile 1 驱动、12 套台架预设、D1–D7 诊断脚本与历史日志见 [更新公告](CHANGELOG.md#2026-12-11--同步-ice_ag-主分支)。另保留 11 月 27 日的四驱动对比，其 ICE_AG 样本固定在旧提交 `88dc3fa2`。
+- 指定手册的 F 盘路径在本机不可访问。本次使用 `tmp/pdfs/` 的本机提取文本核对 D00108 Rev. L §1.4 p. 8、D00109 Rev. D §4.5 p. 9、D00107 Rev. K §4.4.1 p. 30、D00163 Rev. K §12.2.3 pp. 101–102。历史报告另有随包手册 Rev. L / E 的引用。手册文本和厂商工具目录 `VantageNXT-2.3.2-p2/` 跨电脑可能不可用。
+- 既有 Simulator 和空载实机结果按原日志归档。带载复阻抗、探头温升、声压和固化阈值仍为 unknown。35 V 为记录的电压上限字段，带载能力与探头安全额定仍待验证。
+- 本机 MATLAB R2024b 启动遇到 MathWorks 许可服务通信错误 5201，离线回归暂无新结果。恢复许可服务后，可在独立 MATLAB 进程运行 `tests/test_all64_high_power_p1.m` 与 `tests/test_original_txonly_35v.m`。
+
+# 2026-12-10（续 3）：实测 B3_1s `TPC(1).highVoltageLimit = 35 V` 与 Profile 1 限压机理核清
+
+- 已完成：
+  1. 实验室实跑 `B3_1s`（`10%` 占空比、`41 μs` PRI、`Trans.impedance = 50`）后现场执行 `disp(TPC(1))`，实测返回 `maxHighVoltage = 35`、`hv = 1.6000`、`inUse = 1`、`highVoltageLimit = 35`。对照 `VSX.m`（L2449–L2454）、`HelpText/TW/fluxHVlimit.pdf`、`HelpText/Trans/impedance.pdf` 与 `D00108 Rev. L` 明确：**Profile 1（`sysExtendBL = 0`）下 `TXEventCheck` 未因 `50 Ω` 占位值与 `10%` 占空比而提前钳低 `highVoltageLimit`**（单通道器件限值在 `35 V / 55 Ω` 与 `10%` 下均未超标）。既打消“软件按假定 50 Ω 误锁真实高阻探头”的顾虑，也明确了**带载超功率无软件预拦截**的约束，更新至 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) §9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3。
+  2. 记录 `B3_1s` 退出阶段观测到的 `VSX.m` 第 `3117` 行（`Closing VSX: copyBuffers`）序列同步报错，补充“关闭 VSX 前务必先确认 `[STOP]` 或手动 `Freeze` 停稳”的台架操作规范。
+- 实际核验与未执行项：本次为基于实验室现场 `disp(TPC(1))` 与报错截图及随包 `VSX.m`/`HelpText` PDF 的核对更新，未改动 `.m` 脚本，未运行本地 MATLAB；真实探头单通道复阻抗 $Z(f)$、带载 `> 1.6 V` 升压与 `TPC error` 阈值、声压、温升与固化阈值仍为 `unknown`。跨电脑 `VantageNXT-2.3.2-p2/` 路径依赖同前。
+- 下一步：优先在探头浸水状态下实测 `4.5 / 6.0 / 6.5 MHz` 单通道复阻抗 $Z(f)$（若有阻抗仪/VNA）并填入 `Trans.impedance`，同时在 Vantage 主机按 `short_check/` 从 `1.6 V` 起步做水耦合带载逐档升压，监测掉压/`TPC error` 与探头温升。
+
+# 2026-12-10（续 2）：升级后 AB 组 short_check 空载实机通过验证
+
+- 已完成：
+  1. 归档实验室控制电脑（`D:\VantageNXT-2.3.2-p2`，`VDAS = 1`，空载未接探头、`1.60 V`）对同步 `D7` 架构后的 `short_check/` 全 6 套预设实测日志至 [ab_short_check_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/ab_short_check_dryrun_log_2026-12-10.txt)（切分自桌面 `diag_log3` L609–L892，284 行），并更新 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) §8–§9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3：
+     - `A1_5s`（`590 μs`）：本次先以 `simulateMode = 1`（`0.072 s` / `0.046 s`, `8500/8500`）跑通；真实硬件 `simulateMode = 0` 时序此前已由等效 `D7` 验证（`5.018 s` / `5.0156 s`、`Batch 9` 中途 `Freeze` 急停）。
+     - `A22_5s`（`6.5 MHz / 8 cyc / 1000 μs`）、`A24_5s`（`4.5 MHz / 24 cyc / 1000 μs`）、`B1_1s`（`200 μs`, `2%`）、`B2_1s`（`82 μs`, `5%`）、`B3_1s`（`41 μs`, `10%`, `24.4 kHz`）：全部在 `simulateMode = 0`、`1.60 V` 下跑通自动跑满与中途手动 `Freeze` 急停+解冻重跑，`wall` 分别为 `5.001 s`、`5.005 s`、`1.024/1.009 s`、`1.011/1.018/1.023 s`、`1.027 s`（极限 `B3` 20 批累计仅 `+27 ms`），全程 `0` 错误、`0` 条 `missed timeToNextAcq`、`0` 条 `sync` 超时、`4.5 MHz / 24 cyc` 含均衡亦未触 `< 25` 周期限制。
+  2. 核清架构差异：AB 组 12 套预设仓库版仍保留 `simulateMode = 1`、`1.60 V` 与未设 `fakeScanhead`（仅 `D6`/`D7` 设 `fakeScanhead = 1` 并锁定 `1.6 V` 上限），以便后续带载手动升压；本次空载因实验室本地临时改 `simulateMode = 0`，UTA 返回 `InvalidProbeID` 并由 `Trans.id = -1` 忽略。
+- 实际核验与未执行项：已归档日志并核对 `bench_simulator_test_2026-12-09.md`、`bench_presets/README.md`、`handoff.md`、`CHANGELOG.md` 一致性及 `git diff --check`。未修改 `.m` 脚本；本机无 MathWorks 授权且无实验室 Vantage 硬件，尚未实测 `expose_60s/` 60 s 实机运行、水耦合带载升压（`> 1.6 V` 至 `35 V`）、`TPC error` 阈值、单通道复阻抗、声压、探头温升与固化阈值（仍为 `unknown`）。实验室 `D:\VantageNXT-2.3.2-p2` 与桌面日志路径跨电脑不可用。
+- 下一步：接上水耦合与测温的 `P9-4ULts` 探头，确认**未设 `fakeScanhead = 1`**（若实验室本地已改 `simulateMode = 0` 须确保水耦合后再解冻），按 `A22 → A1 → A24 → B1 → B2 → B3` 顺序跑 `short_check/` 从 `1.6 V` 起步逐档升压，记录各档不掉压/`TPC error` 实测上限电压与探头温升后再进 `expose_60s/`。
+
+# 2026-12-10（续）：D6 / D7 空载实机通过与 12 套 AB 组预设实时进度升级
+
+- 已完成：
+  1. 归档 2026-12-10 实验室控制电脑（`D:\VantageNXT-2.3.2-p2` / MATLAB R2024a，`VDAS = 1`, `simulateMode = 0`, `fakeScanhead = 1`, `TPC(1).hv = 1.60 V`）实跑 `D6` 与 `D7` 全部三轮空载实机日志至 [hw_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/hw_dryrun_log_2026-12-10.txt)，并更新 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) §7–§8：
+     - `D6`（`PRI = 5000 μs`，名义 `5.000 s`）：第 1 轮 `20/20` 批 `4.924 s` 自动停机；第 2 轮 `Batch 12/20`（`2.951 s`）手动 `Freeze` 立即刹停；第 3 轮解冻重跑满 `4.9157 s`。
+     - `D7`（`A1 PRI = 590 μs`，名义 `5.015 s`）：第 1 轮 `20/20` 批 `5.018 s` 自动停机；第 2 轮 `Batch 9/20`（`2.252 s`）手动 `Freeze` 立即刹停；第 3 轮解冻重跑满 `5.0156 s`（误差仅 `+0.6 ms`）。
+     - 两者全程 `0` 错误、`0` 条 `missed timeToNextAcq`、`0` 条 `sync` 超时、`24` 周期波形合规无告警。
+  2. 将 `D7` 验证通过的 `批末 seqControl = 0 + 独立 sync + returnToMatlab + EF 实时脉冲数/秒数进度打印` 架构统一回合至 [bench_presets/](verasonics/curing_mode/bench_presets/README.md) 下全部 12 套 AB 组驱动（`short_check/` 6 套 + `expose_60s/` 6 套，记录写入工作区 `icePresetState`）：
+     - 保留所有预设原有频率、周期数、`PRI`、时长、`simulateMode = 1`、`TPC(1).hv = 1.6 V`、`TPC(1).maxHighVoltage = 35 V`（不设 `fakeScanhead`），仅调整批大小使 `short_check` 约每 `0.20–0.25 s`、`expose_60s` 约每 `1.0 s` 刷新一次 `[PROGRESS]`（脉冲数、百分比、`wall`、`nominal`、`hv`、`simMode`、`freeze`），且每 `0.05–0.50 s` 返回一次 MATLAB 保障随时可 `Freeze` 急停；`SetUpP9_4TSICE_All64_HighPower_P1.m` 保持未改。
+- 实际核验与未执行项：已完成 12 套预设静态参数、定界符配对、`loopCnt <= 65536` 与安全标志审计、4 份厂商基线文件 SHA-256 核对及 `git diff --check`。受本机 MathWorks 许可错误 `5201` 限制，未在本机运行 MATLAB `checkcode`；更新后的 12 套预设尚未在实验室授权 Vantage 主机上实跑（尤其是 `B1–B3` 高频 `41–200 μs` PRI 的真机定时与带载升压表现），探头实际复阻抗、声压、温升与固化阈值仍为 `unknown`。跨电脑运行须另行提供 `VantageNXT-2.3.2-p2/` 与有效 MATLAB。
+- 下一步：在实验室电脑先对更新后的 `short_check/`（推荐 `A22 → A1 → A24 → B1 → B2 → B3`）走空载真机（或 Simulator）确认进度打印与停机正常，再接入假负载/水耦合探头从 `1.6 V` 起步逐级升压监测 `TPC error` 与探头温升。
+
+# 2026-12-10：D1–D5 Simulator 实测结案与 D6 / D7 空载实机时钟验证脚本
+
+- 已完成：
+  1. 归档 2026-12-10 实验室控制电脑（`D:\VantageNXT-2.3.2-p2` / MATLAB R2024a，`simulateMode = 1`, `VDAS = 1`, `TPC(1).hv = 1.6 V`）顺序实跑 `D1 → D5` 完整日志至 [diag_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/diag_log_2026-12-10.txt)，并更新 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) 与 [diagnostics/README.md](verasonics/curing_mode/diagnostics/README.md)：
+     - 实测 `D1`（5 轮，`0.008–0.018 s`）、`D2`（2 轮，`0.043–0.056 s`）、`D3`（3 轮，`0.006–0.009 s`）、`D4`（3 轮，`0.044–0.056 s`）、`D5`（5 轮，`0.036–0.056 s`）全部零报错完成 `20/20` 批、`endReached = 1`、`simModeChanged = 0`；
+     - 结合现场按钮记录与随包 `VSX.m`（L2625–2720、L3098–3104）及 `HelpText/SeqControl/command/KW/stop.pdf` 证实：`BUG-07`（Freeze 按钮一直凹陷且点按后瞬间回弹）与 `BUG-08`（无 UI 停机反馈）系 Simulator 不执行实时微秒倒计时所致——几十毫秒内跑完 `1000` 发命中 `stop` 自动置位 `freeze = 1`，点按 `Freeze` 解冻后立即重跑并再次撞 `stop` 弹回凹陷态。`BUG-01/02/04/05/07/08` 及 `loopCnt = 19`、`returnToMatlab`、`EF` 观测已全部闭环验证。
+  2. 基于 `D5` 新增两套空载实机定时与中途 `Freeze` 验证脚本（不改现有 12 套 `bench_presets`）：
+     - [SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m](verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m)（`PRI = 5000 μs`、`20 × 50 = 1000` 发、`5.000 s` 名义）；
+     - [SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m](verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m)（`PRI = 590 μs`、`20 × 425 = 8500` 发、`5.015 s` 名义，对齐 `A1`）；
+     - 均配置 `simulateMode = 0`、`fakeScanhead = 1`（依据 `VSX.m` L1961–2040 与 `HelpText/Resource/Parameters/fakeScanhead.pdf`，要求确认无探头连接且硬件/脚本双锁定 `TPC(1).hv = maxHighVoltage = 1.6 V`），并在批末 TX 设 `seqControl = 0` 避免跨批 `sync + returnToMatlab` 触发误报 `missed timeToNextAcq`。
+- 实际核验与未执行项：已完成 `D1–D7` 静态参数/定界符/安全标志核查（`ALL_7_DIAGS_OK=True`）、4 份厂商基线文件 SHA-256 全匹配及 `git diff --check`。本机 `matlab -batch` 因无法连接 MathWorks 许可服务器（错误 `5201`）退出未运行，故 `D6`/`D7` 尚未执行 MATLAB `checkcode` 语法检查，也尚未在实验室授权 Vantage 主机运行；真实硬件走时精度、`A1` 高频无丢时、24 周期波形 HAL 校验与运行中途 `Freeze` 急停均待实验室实测确认，之后再决定将 `sync + returnToMatlab + EF` 架构回合至 12 套 `bench_presets`。本机 `F:/xwechat_files/.../2026-10/` 不可访问，实验室 `D:\VantageNXT-2.3.2-p2` 与本机 `I:\` 跨电脑可能不可用。
+
+# 2026-12-09：首轮台架 Simulator 测试归档、12 套预设兼容性修复与 D1–D5 诊断驱动
+
+- 已完成：
+  1. 依据 2026-12-09 实验室 Vantage NXT（`VantageNXT-2.3.2-p2` / MATLAB R2024a）首轮 Simulator 测试结果，核查随包 `VantageNXT-2.3.2-p2/System/+vsv/+vsx/VSX.m`、`Utilities/vsx_gui.m`、`Tools/EventAnalysis_Tool/EventAnalysisTool.m`、`Utilities/computeTrans.m` 及 `Documentation/HelpText/SeqControl/command/KW/{sync,stop,returnToMatlab,loopCnt,loopTst,timeToNextAcq}.pdf` 与 `External.pdf` / `EF.pdf`，确认：
+     - `VSX.m`（L2603–L3105）仅在 `runAcq` 返回 MATLAB 时处理 `freeze` 与 GUI 动作；`stop` 置位 `freeze = 1` 并触发 `VSX` 将 `Freeze` 按钮设为 `1`；无 `returnToMatlab` 且无 `sync` 的纯 TX 序列在 Simulator 中可能导致软件序列器异步跑完命中 `stop` 或阻塞 `Freeze` 响应；
+     - `VSX.m`（L2907–L2930）确认主机上电（`VDAS == 1`）时点击关闭 `Simulate` 按钮会切回 `simulateMode = 0` 真实硬件模式（BUG-11 实证）；
+     - `EventAnalysisTool.m`（L584–L586）要求 `sync` 与 `timeToNextAcq` 不可位于同一 Event；
+     - `P9-4ULts`（`6.5 MHz`）在 `endDepth = 400` / `NS200BW` / `12 MHz` 解调下未调度 `Receive(1)` 仍需 ~6144 点，故 `rowsPerFrame = 4096` 越界（BUG-04）。
+  2. 完成 Task 01：统一修复 `verasonics/curing_mode/bench_presets/{short_check,expose_60s}/` 全部 12 套脚本（保持全部实验参数与 `simulateMode = 1` / `1.6 V` / `VSX` 注释关闭不变），新增 `activate` 环境依赖检查、`rowsPerFrame = 8192`、基于 `fileparts(which('VSX'))` 的 `MatFiles` 路径保存与启动模式打印；同步更新 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md)。
+  3. 完成 Task 03 & Task 04：新增 5 套控制变量 Simulator 诊断驱动 `verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D1..D5*.m` 及 [diagnostics/README.md](verasonics/curing_mode/diagnostics/README.md)（`D1` 展开无 RTM、`D2` 展开有 RTM、`D3` 硬件循环无 RTM 复现现状、`D4` 硬件循环+RTM、`D5` 硬件循环+RTM+独立 `sync` 对照），全部挂接 `Process('External','srcbuffer','none')` + `EF` 真实事件驱动日志与 `iceDiagState` 工作区记录。
+  4. 归档首轮测试与源码核查报告 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) 并更新 `CHANGELOG.md`。
+- 实际核验与未执行项：12 套预设与 5 套诊断脚本静态参数、控制变量与安全检查全通过（`ALL_12_PRESETS_OK=True`、`ALL_5_DIAGS_OK=True`）；4 份厂商基线文件 SHA-256 全匹配；`git diff --check` 通过。尚未在实验室 Vantage NXT 控制电脑实跑修改后的 12 套预设与 `D1–D5`。本机 `F:/xwechat_files/.../2026-10/` 不可访问，随包 `VantageNXT-2.3.2-p2/`、实验室 `D:\VantageNXT-2.3.2-p2` 与 MATLAB 跨电脑可能不可用。
+- 下一步：在实验室控制电脑拉取 `main`，执行 `cd('D:\VantageNXT-2.3.2-p2'); activate;` 后按 `D1 → D2 → D3 → D4 → D5` 顺序运行 Simulator 诊断（全程禁点关闭 `Simulate`），记录 `wall` vs `nominal`、`Freeze` 响应与 `stop` 状态，待定位根因并验证可靠停止后再决定是否将 `returnToMatlab`/`sync` 回合至 12 套台架预设；在此之前不进入真实硬件发射或探头带载照射。
+
+# 2026-12-08：精简并分组整理 Profile 1 备用驱动（短时首测 + 60 s 照射）及原版驱动副本
+
+- 已完成：
+  1. 移除 `verasonics/curing_mode/bench_presets/` 下 2 套低于 `P9-4ULts` 标称通带（`4–9 MHz`，`existing_code_unverified`）的 `3.5 MHz` 脚本，并将保留的 **6 组核心参数（基线 `A1`、通带内频段对比 `A22` / `A24`、高占空比阶梯 `B1` / `B2` / `B3`）** 整理为两个可直接调用的子目录（共 12 套独立脚本，各自输出独立 `MatFiles/<ScriptName>.mat`），同步更新 [README.md](verasonics/curing_mode/bench_presets/README.md)：
+     - `verasonics/curing_mode/bench_presets/short_check/`（短时首测组：`A1 / A22 / A24` 为 `5 s`，`B1 / B2 / B3` 为 `1 s`）；
+     - `verasonics/curing_mode/bench_presets/expose_60s/`（1 分钟照射组：6 组参数全部为 `60 s`，`loopCnt` 最大 `14633 <= 65536`）。
+     - 原基线 `verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m` 保持未改动。
+  2. 将本机 `VantageNXT-2.3.2-p2/XJD/SetUpP9_4TSICE_FlashAngles.m` 原样复制至 `verasonics/imaging_mode/SetUpP9_4TSICE_FlashAngles.m`（SHA-256 一致，`f817ba6`）供跨电脑查阅对照。
+  3. 复核随包 Vantage NXT 2.3.2-p2 全部手册供电条款：`D00108 Rev. L` §1.4.1 (p. 9) 明确 Profile 5 内部辅助电源为 `~0.5 A` 限流（近 100 V 约 50 W，低压按电压比例下降）；Profile 1–4 仅在 `D00107 Rev. L` §4.4.1 (p. 29) 写为“on the order of 10 Watts”，若按外部对比表 `0.1 A` 限流口径推算，35 V 下实际平均功率上限可能低至 `~3.5 W`（未在随包 NXT 手册明文写明，需实机带载验证）；过载时由硬件监测触发 `TPC error` 停机（`D00163 Rev. L` §12.1 p. 97），**只保护主机不保护探头**。
+- 实际核验与未执行项：12 套脚本静态参数与安全标志校验全部通过（`ALL_12_OK=True`）；4 份厂商基线文件 SHA-256 全匹配；`git diff --check` 通过。仍未运行 MATLAB/VSX 或实机发射，上机须先走 `short_check/`（Simulator → 空载实机 → 水耦合低压起步测温），确认无 `TPC error` 且温升可控后再启用对应 `expose_60s/` 脚本。本机 `F:/xwechat_files/.../2026-10/` 不可访问，随包 `VantageNXT-2.3.2-p2/` 与 MATLAB 跨电脑可能不可用。
+
+# 2026-12-07：新增 7 套 Profile 1 台架备用驱动与阻抗口径核清
+
+- 已完成：围绕 `verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m` 核清 `Trans.impedance` 单通道定义与 `P9-4ULts` 模板复制来源，并在 `verasonics/curing_mode/bench_presets/` 新增 7 套独立备用离线驱动及对照表 [README.md](verasonics/curing_mode/bench_presets/README.md)：
+  - 方案 A2（保守低频/短脉对比，均在 `50 Ω/阵元` 占位 `10 W` 内，默认 `5 s`）：`3.5 MHz / 8 周期 / 1000 PRF`、`6.5 MHz / 8 周期 / 1000 PRF`、`3.5 MHz / 24 周期 / 320 PRF`、`4.5 MHz / 24 周期 / 1000 PRF`；
+  - 方案 B（高占空比阶梯上探，`6.0 MHz / 24 周期`，默认 `1 s` 短时首测）：`B1`（`PRI = 200 μs`，~2% 占空比）、`B2`（`PRI = 82 μs`，~5% 占空比）、`B3`（`PRI = 41 μs`，~10% 占空比）。
+- 关键核查结论：依据随包手册（`D00108 Rev. L` §3.1.6–§3.1.8 p. 17、§3.2 p. 18；`D00163 Rev. L` §12.2 p. 97、§12.2.3 pp. 101–102、Appendix p. A159）与 `VantageNXT-2.3.2-p2/Utilities/computeTrans.m`（L1832–L1878），`Trans.impedance` 为单阵元/单通道阻抗，64 通道并联须按 64 路累加；`P9-4ULts` 中 `50 Ω` 及被 `%` 注释的 `1.7–6.0 MHz` 阻抗谱系从上方 `P7-4` 模板复制遗留（非 `P9-4ULts` 实测，故 `3.5 MHz` 不可直接认定为本探头谐振频率）。微型 ICE 阵元真实单通道阻抗与微同轴电缆容性负载均为 `unknown`，须在工作频率下实测单通道复阻抗并用水听器标定声压。
+- 实际核验与未执行项：7 套脚本静态参数与安全检查全部通过（`simulateMode = 1`、`TPC(1).hv = 1.6`、`VSX` 注释关闭、`txCycles < 25`、`priUs >= 10`、`loopCnt <= 65536`、各自独立 `MatFiles/<ScriptName>` 输出）；4 份厂商基线文件 SHA-256 与 `results/curing_only_2026-11-03/vendor_hashes_before.json` 全匹配；`git diff --check` 通过。本轮未运行 MATLAB/VSX 或实机发射，`B1–B3` 超出保守 `50 Ω/阵元` 预算，上机须从方案 A 起步并低压短时监测 `TPC error` 与探头温升。本机 `F:/xwechat_files/.../2026-10/` 不可访问，随包 `VantageNXT-2.3.2-p2/` 与 MATLAB 跨电脑可能不可用。
+
+# 2026-12-04：Profile 1 全 64 元驱动拉高宏观占空比与 5 s 硬件循环升级
+
+- 已完成：应用户“周期调至 24、尽量压低休息时间、默认照射拉长至 5 s 自动停止”要求，更新 [SetUpP9_4TSICE_All64_HighPower_P1.m](verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m)、[test_all64_high_power_p1.m](tests/test_all64_high_power_p1.m) 与说明报告 [all64_high_power_driver_2026-11-23.md](docs/verasonics/all64_high_power_driver_2026-11-23.md)。
+- 关键参数与设计依据：保持 TPC Profile 1（`sysExtendBL = 0`）不变：`P.txCycles` 由 `20` 升至 **`24`**（`TW.Parameters = [6, 1.0, 48, 1]`，包络 `4.000 μs`）；`P.priUs` 由 `600` 降至 **`590` μs**（35 V 假设 `50 Ω + 5 Ω` 负载下占空比 `0.6780%` / 量化含均衡 `0.6976%`，64 通道平均供电功率 `9.664 W` / 量化含均衡 `9.944 W`，紧贴 D00107 Rev. L §4.4.1 p. 29 所述约 `10 W` Profile 1 供电上限；并暴露 `P.priUs` 便于实验室台架下探）；用 `loopCnt(84)` + `100` 个全挂载 `timeToNextAcq(590)` 的 TX 事件 + `loopTst(2)` + `stop`（共 `103` 个 `Event`，遵循 D00163 Rev. L pp. A106–A107 规则执行 `84+1=85` 轮）实现连续 **`P.totalDurationS = 5`（实算 `8500` 发 = `5.015 s`）** 后自动停机，仍保留 `simulateMode = 1`、`TPC(1).hv = 1.6`、`TPC(1).maxHighVoltage = 35` 及注释掉的 `VSX;`。同时在报告 §3.1 完整拆解决定 ~590–600 μs 间隔的四层约束（时序下限 ~10–12 μs、单通道电流/磁通、~10 W Profile 1 电源/`TXEventCheck`、探头自发热）。
+- 实际核验与未执行项：四份厂商基线文件 SHA-256 与 `results/curing_only_2026-11-03/vendor_hashes_before.json` 一致；两个 `.m` 文件定界符配对与安全标志静态检查、`git diff --check` 通过。本机尝试无头 `E:\MATLAB\bin\matlab.exe -batch "results = runtests('tests/test_all64_high_power_p1.m'); assertSuccess(results);"` 启动即报错（`Fatal Startup Error: failed to load settings errors_warnings plugin`，退出码 `1`），因此**本次 2026-12-04 改版尚未在 MATLAB 中运行测试**，须先在本机已打开的 MATLAB GUI 及激活 `com.vsv.hal.Vantage` 的实验主机重跑该单元测试，并核验 `24` 周期加默认均衡脉冲时 `computeTWWaveform` 是否跨过 25 周期门槛（若跨过则改 `P.txCycles = 23`）。仍未运行 `VSX`、实机 `TXEventCheck`、负载测量、温升监测或固化验证，探头安全额定仍为 `unknown`。跨电脑运行须另行提供 `VantageNXT-2.3.2-p2/`、MATLAB 与对应手册目录。
+
+# 2026-11-23：全 64 元高功率发射最小改动驱动（Profile 1）
+
+- 已完成：基于原成像基准 `VantageNXT-2.3.2-p2/XJD/SetUpP9_4TSICE_FlashAngles.m` 最小改动制作全 64 元纯 TX 高功率离线脚本 [SetUpP9_4TSICE_All64_HighPower_P1.m](verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m)，新增独立测试 [test_all64_high_power_p1.m](tests/test_all64_high_power_p1.m) 与分析对比报告 [all64_high_power_driver_2026-11-23.md](docs/verasonics/all64_high_power_driver_2026-11-23.md)。
+- 设计依据：核对 `VantageNXT-2.3.2-p2/systemInfo.txt`（HW ID `TMWS0204`）确认当前许可仅含 `Hardware/Simulator/Reconstruction/Triggers`，不含 `Extended Transmit` 与 `HIFU`，因此本版采用 TPC Profile 1（`<25 cycles`、`sysExtendBL=0`、~10 W 供电上限）；设 `P.focusMm=20`、`P.steerDeg=0`、`P.txFreqMHz=6`、`P.halfCycleDuty=1.0`、`P.txCycles=20`（3.333 μs 包络）、`P.priUs=600`、`P.numPulses=500` 后 `stop`，`TPC(1).maxHighVoltage=35`、`TPC(1).hv=1.6` 安全起步。保留 VSX 必需的 `PData(1)`、1 帧 `RcvBuffer(1)`、`TGC` 与未调度 `Receive(1)`，移除纯成像事件、DMA（避开 Issue 7454）及 `jump` 死循环，不自动调用 `VSX`。
+- 实际核验与未执行项：厂商四基线 SHA-256 与 `results/curing_only_2026-11-03/vendor_hashes_before.json` 一致、脚本结构与定界符静态核查通过；指定 F 盘手册目录本机不可访问，依据随包手册（D00108 Rev. L、D00107 Rev. L、D00109 Rev. E、D00112 Rev. D、D00297 Rev. C 及 HelpText PDF）。修复 [test_all64_high_power_p1.m](tests/test_all64_high_power_p1.m) 两处测试夹具问题（改用 `addpath` 保持在临时 `tmpDir` 执行脚本以生成 `MatFiles/*.mat`，并以 `exist('com.vsv.hal.Vantage', 'class') == 8` 门控 `computeTWWaveform`）后，用户在本机未 `activate` 的 MATLAB 图形会话执行 `results = runtests('tests/test_all64_high_power_p1.m'); assertSuccess(results);` 已跑通并确认（覆盖构建、保存与全部序列/延时/`Event`/`SeqControl` 断言）。尚未运行：`activate` 后环境下的 `computeTWWaveform`（`rc==0`/`sysExtendBL==0`/`fluxHVlimit>=35`，本轮显式跳过）、MATLAB `checkcode`、VSX 加载及硬件发射；探头厂家额定、实测声输出、温升与固化均仍为 `unknown`。跨电脑运行须另行提供 `VantageNXT-2.3.2-p2/`、有效 MATLAB 与对应手册路径。
+
 # 2026-11-27：四版 ICE 驱动逐行对照
 
 - 报告 `docs/verasonics/ice_four_driver_code_comparison_2026-11-27.md` 锁定了原版、35 V 保留成像、35 V 纯 TX、`Zh9426/ICE_AG` 的 Profile 1 高功率脚本。ICE_AG 比较基准为 `88dc3fa2`，20 周期、600 μs、500 发、1.6 V 初始请求、35 V 软件上限。两套纯 TX 的接收和重建事件为零，ICE_AG 保留未调度的接收占位。
