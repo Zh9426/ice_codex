@@ -1,3 +1,8 @@
+# 2026-12-14：阶段 01 第一讲，单阵元的压电收发
+
+- 在 `codex/ice-probe-design` 继续读[原理第一讲](probe_design/01_principles/principles.md)与[剖面图](probe_design/01_principles/figures/element_section.svg)。用厂家 5A、5H 两个牌号和 synthetic 条件解释自由、短路、开路及电容负载。已用 PowerShell 复算电荷、电容及电压，检查 SVG XML 与本地链接。低频算例不用于 MHz 选材或预测声输出。
+- 下一讲从厚度驻波、横向模态和阻抗谱展开，再研究各层设计。需求表、材料筛选和初算仍待完成。未改模型、未做仿真或硬件操作。指定微信手册目录本机缺失，跨机需复核。
+
 # 2026-12-14：分阶段设计需求已建立，下一步为阶段 01
 
 - 在 `codex/ice-probe-design` 接续 [分阶段需求](probe_design/README.md)。七个阶段目录仅含工作要求，尚未完成理论研究或仿真。

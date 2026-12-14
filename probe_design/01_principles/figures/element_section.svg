@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 505" width="920" height="505" role="img" aria-labelledby="title desc">
+<title id="title">单阵元厚度方向剖面与收发路径</title>
+<desc id="desc">正三轴向上，压电片置于两电极之间，前方经胶层、匹配层及声窗连接介质，后方接背衬。</desc>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#164466" d="M0 0L10 5L0 10Z"/></marker>
+ <style>text{font:17px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#12334b}.b{font-weight:bold;font-size:20px}.w{fill:white}.s{font-size:15px}</style>
+</defs>
+<rect width="920" height="505" rx="14" fill="#f6f9fc"/>
+<text x="30" y="38" class="b">单阵元剖面　｜　示意叠层，厚度未按比例</text>
+<rect x="255" y="59" width="410" height="76" fill="#dbf1f9"/>
+<rect x="255" y="135" width="410" height="34" fill="#8fcdd8"/>
+<rect x="255" y="169" width="410" height="48" fill="#44ada6"/>
+<rect x="255" y="217" width="410" height="10" fill="#f9cc85"/>
+<rect x="255" y="227" width="410" height="9" fill="#965519"/>
+<rect x="255" y="236" width="410" height="97" fill="#d1dcf8"/>
+<rect x="255" y="333" width="410" height="9" fill="#965519"/>
+<rect x="255" y="342" width="410" height="10" fill="#f9cc85"/>
+<rect x="255" y="352" width="410" height="94" fill="#395870"/>
+<g text-anchor="middle">
+<text x="460" y="103">传播介质</text><text x="460" y="158">保护层 / 声窗</text>
+<text x="460" y="200">匹配层</text><text x="460" y="290" class="b">压电层</text>
+<text x="460" y="393" class="w">背衬</text><text x="460" y="421" class="w s">接收后向声能，改变机械负载</text>
+</g>
+<g stroke="#164466" stroke-width="3" marker-end="url(#a)">
+<path d="M311 126V69"/><path d="M578 69V126"/><path d="M350 318V251"/><path d="M214 169V67"/>
+<path d="M620 320V249" marker-start="url(#a)"/>
+</g>
+<text x="326" y="103">发射</text><text x="594" y="103">回波</text>
+<text x="296" y="289">极化</text><text x="582" y="289">t</text>
+<text x="92" y="81">+3 轴（+z）</text>
+<path d="M255 231H205V258H171 M255 337H205V310H171" fill="none" stroke="#965519" stroke-width="3"/>
+<text x="43" y="263">前电极　φ前</text><text x="43" y="315">后电极　φ后</text>
+<text x="42" y="372">电端口与引线</text>
+<path d="M665 222H709 M665 347H709 M665 152H709" stroke="#42586e" stroke-width="2"/>
+<text x="720" y="158">可另设声透镜</text><text x="720" y="228">前黏接层</text><text x="720" y="353">后黏接层</text>
+<text x="30" y="482" class="s">约定 V = φ后 − φ前。图中极化和出射法线同向，实际装配需另核对。仅画出部分界面胶层。</text>
+</svg>
