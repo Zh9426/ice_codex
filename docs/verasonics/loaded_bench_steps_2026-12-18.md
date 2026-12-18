@@ -1,5 +1,7 @@
 # 今日水耦合带载精简直达实验步骤（2026-12-18）
 
+> **历史试验前草案，已由[实测复核](tpc_fault_analysis_2026-12-18.md)更正。** 文中的“稳过”“必触”均为当时假设。A1 20 V 与 B25 8 V 当天均写出 END。下文仅保留试验背景，不能据此确定安全电压、复现故障或制定操作步骤。
+
 > 本指引对应 U 盘新版测试包 `ICE_P1_bench_2026-12-17/`（配套 [draft.m](../../verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m) 与字节码修复版 [ice_dump_post_run.m](../../verasonics/curing_mode/diagnostics/ice_dump_post_run.m)）。今天不再从 `1.6 → 5 → 10 V` 逐档爬坡，核心任务是**用最少次运行抓到首个 `[FAULT_FIRST] id=... | reports=...` 故障原文**并核对冷机状态下 `B1_1s` / `A1_5s` 是否恢复。
 
 ---

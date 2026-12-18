@@ -1,5 +1,7 @@
 # 2026-12-18 水耦合带载直达复测归档与 TPC 故障解码
 
+> 复核见[故障分析](../../docs/verasonics/tpc_fault_analysis_2026-12-18.md)与[126 次启动逐行结果](tpc_replay_20261217_18.csv)。文中“通过”仅指有结束标记，“冷机”是会话描述。下列数值不能当作操作阈值。三份原始日志保持不变。
+
 ## 一、来源与实验环境
 
 - **实验室主机与软件**：`D:\VantageNXT-2.3.2-p2`，`VDAS = 1`，`simulateMode = 0`（真实硬件），`benchRoot = D:\VantageNXT-2.3.2-p2\XJD\ICE_P1_bench_2026-12-17`，`ice_dump_post_run.m` v3（`Fault.id()` / `getReports()` + `PowerController` 总线电压转储）。本次共 3 轮独立会话，**全程 0 次 MATLAB 崩溃**。
@@ -36,11 +38,11 @@
 
 基于随包 `VantageNXT-2.3.2-p2/System/libVerasonicsHal.dll` 与 `VantageNXT-2.3.2-p2/System/verasonics-hal.jar`（`com/vsv/hal/TpcReg.class`）反汇编与常量池核查：
 
-1. **故障板卡 100% 实锤为 TPC（Transmit Power Controller）**：
-   - 低占空比 5 秒档 `A1_5s @ 25 V` 与高占空比 1 秒档 `B25_1s @ 9 V` 均报 `id=tpc` 与完全相同的 `Bus Error bits: 0x013E2000`，彻底排除 `shi`（探头连接器 EMI 误检测）、`acq1..4`、`bkp` 或 `watchdog` 故障。
-2. **`TpcReg.errorCause (0x0E)` 位域排除（仅 bit 13 置位）**：
+1. **HAL 报告方为 TPC（Transmit Power Controller）**
+   - `A1_5s @ 25 V` 与 `B25_1s @ 9 V` 均报 `id=tpc` 与 `Bus Error bits: 0x013E2000`。尚不能判定板卡损坏或排除外部诱因。
+2. **基于本地实现推测的 `TpcReg.errorCause (0x0E)` 分支**
    - `vsv::hal::TpcBrdFaultHandler::handleFault`（`libVerasonicsHal.dll` RVA `0x1c2820..0x1c2da0`）读取 `TpcReg.errorCause (0x0E)` 并检查 14 个标志位（bit 0–7、bit 9–12、bit 13、bit 15）。
-   - 因为输出中**只有** `Bus Error bits: 0x013E2000` 而未打印其他 13 项错误字符串，可确证 `errorCause (0x0E)` 中**仅 bit 13（`0x2000`）被置位**，明确排除了以下 13 类已知故障位：
+   - 日志只打印了 `Bus Error bits: 0x013E2000`。该分支可能由主寄存器 bit 13 触发。未记录原始主寄存器值，下列 13 项没有对应报文，不能据此排除相关物理原因。
      - `ERROR_TXBUS_ADC_MASK` (`0x0001`, bit 0)
      - `ERROR_TEMP_HIGH_MASK` (`0x0002`, bit 1)
      - `ERROR_REPLENISH_STAGE_MASK` (`0x0004`, bit 2)
@@ -56,11 +58,11 @@
      - `ERROR_TEST_FAULT_MASK` (`0x8000`, bit 15)
 3. **`0x013E2000` 字节格式与 `TpcReg.errorExpansion (0x3E)` 解码**：
    - 当 `errorCause (0x0E)` bit 13 置位时，`handleFault` 调用 `addExtraErrorBits(chipMem, 0x3E, "Bus Error bits", fault)`（RVA `0x1c25c0`），对寄存器 `0x3E`（`TpcReg.errorExpansion`）执行 `ChipMemoryFpga::peek(0x3E)` 并将原始 32 位通信返回字按 `"%s: 0x%08X"` 格式化。
-   - 对照 `PowerController::getFilteredBusVoltageValue`（RVA `0x1049f0` 对 `peek(0x08)` 取低 12 位掩码 `0x0FFF`），`0x013E2000` 为 TPC 通信端口读回帧字：`0x01` 为读响应帧头字节，`0x3E` 回显寄存器地址 `0x3E`（`TpcReg.errorExpansion`），**低 16 位 `0x2000`（bit 13）才是 `errorExpansion` 寄存器的真实错误位**。
+   - 参考另一寄存器 `peek(0x08)` 的掩码处理，暂将 `0x01`、`0x3E`、`0x2000` 解释为响应头、地址回显及数据（assumed）。低 16 位确为 `0x2000`，帧格式及扩展位含义仍待厂商确认。
    - 随包 `libVerasonicsHal.dll`、`verasonics-hal.jar` 与随包文档（包括 `D00115 Rev. D`、`HelpText/TPC.pdf`）均**未定义 `TpcReg.errorExpansion (0x3E)` 各 bit 的可读硬件子电路名称**，因此 `0x3E` bit 13（`0x2000`）的具体物理子项名称仍为 **`unknown`**（无法从当前随包静态资料中确认）。
 4. **`[HW_EVT] errOccurred=0` 与 `[TPC_BUS] filteredBusV=1.48–1.50 V` 的解释**：
-   - `TpcBrdFaultHandler::generateEvents`（RVA `0x1c2190..0x1c25a0`）仅针对上述 13 个具名位发布 `TpcFaultChangeEventState` 事件，未为 bit 13 生成硬件事件，因此出现 `faultCondition=hardwareFault` 同时 `[HW_EVT] errOccurred=0 | numErr=0`。
-   - `B1_1s @ 35 V` 正常通过后与 `A1_5s` / `B25_1s` 故障退出后的 `[TPC_BUS]` 读数几乎相同（`isVoltageOff=0 | filteredBusV=1.48–1.50 V`），反映 `VSX` 退出关闭流程将高压回落到最低待机电平（~1.5 V），并非故障瞬间母线塌陷的锁存快照。
+   - 即使 `TpcBrdFaultHandler::generateEvents` 未为该位生成事件，VSX 也可能已清空事件。退出后无法区分这两种情况。
+   - 三次退出后的 `filteredBusV=1.48–1.50 V` 几乎相同。缺少故障瞬间的同步采样，无法由此确认母线塌陷或待机过程。
 
 ---
 

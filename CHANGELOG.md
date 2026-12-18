@@ -1,5 +1,13 @@
 # 更新与升级公告
 
+## 2026-12-18 — 修复运行后诊断漏判并复核 TPC 故障
+
+**已实现**　[运行后诊断](verasonics/curing_mode/diagnostics/ice_dump_post_run.m)容忍可选电压字段缺失，保留原始 `[POST]`，新增 FAULT、INCOMPLETE、UNKNOWN、COMPLETED 四类判读。当前故障优先，单独的历史缓存不能证明本次故障。支持离线快照输入。
+
+**已验证**　R2024b 的诊断、事件、纯发射测试 22/22 通过。[离线回放](scripts/replay_ice_tpc_logs.m)按 12 月 17–18 日控制台日志中的 MODE 分段，126 次启动中有 33 份 POST，18 份 HAL 故障中仅 2 份 hwFault 为 1。[结果表](results/loaded_bench_2026-12-18/tpc_replay_20261217_18.csv)记录设定电压 V、PRI μs 和退出后读数 V。无独立 POST 的结束标记单列 END_ONLY。
+
+**尚未验证**　[故障分析](docs/verasonics/tpc_fault_analysis_2026-12-18.md)区分 TPC 报告方与物理诱因。故障位含义、同步母线波形与负载参数 unknown。未运行 VSX、硬件或物理求解器，未改驱动及保护阈值，不能据此推断安全性或固化效果。
+
 ## 2026-12-18 — 修复 MATLAB 启动环境并复核带载更新
 
 **已修复。** [R2024b 主入口](independent_simulation/run_R2024b.ps1)等 9 个 PowerShell 启动脚本继承 Windows 用户临时目录。此前一次 5201 失败期间，MathWorks Service Host 记录了跨盘移动通信目录失败和许可服务注册超时。

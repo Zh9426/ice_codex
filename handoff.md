@@ -1,3 +1,9 @@
+# 2026-12-18 运行后诊断修复与 TPC 复核
+
+- [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m) 保留无参数入口。缺失电压打印 NaN，先读 HAL 状态并打印 `[RESULT]`，再读故障详情。后续分析保留原始 hwFault，按综合状态判读。本次仅更新仓库，未改实验室离线副本或驱动。
+- [回放脚本](scripts/replay_ice_tpc_logs.m)处理两天 7 份归档。33 份 POST 中有 18 份 HAL 故障，其中 16 份 hwFault 为 0。仅 2 份能确认 `id=tpc` 和 `0x013E2000`。详见[分析与复现](docs/verasonics/tpc_fault_analysis_2026-12-18.md)和[逐次结果](results/loaded_bench_2026-12-18/tpc_replay_20261217_18.csv)。
+- R2024b 离线测试 22/22 通过，独立无参数入口复现及修复验证完成。未运行 VSX 或硬件。指定 F 盘目录不可用，核对了本机缓存手册及本地 2.3.2-p2 软件，另一台电脑可能缺失。下一步优先确认对应固件的故障位定义和故障时刻的电压、电流、温度记录。物理根因 unknown。
+
 # 2026-12-18：MATLAB 通信修复和 ICE_AG 更新复核
 
 - 本机 5201 发生时，MathWorks Service Host 日志记录了 6 次将用户目录下的 `mwEndpointRegistry` 移到仓库临时目录失败（Error 5），随后 `EntitlementSelectionService` 注册超时。此前用于排障的仓库临时目录覆盖也会引入这个问题。已移除 9 个启动脚本的 `TEMP/TMP` 覆盖，验证替身从复现跨盘改写变为继承原值，9 个脚本均通过 PowerShell 语法检查。
