@@ -14,12 +14,8 @@ $outDir = Join-Path $resultsRoot ('curing_driver_audit_' + $stamp)
 New-Item -ItemType Directory -Force $outDir | Out-Null
 $logFile = Join-Path $tmpDir ('curing_driver_audit_' + $stamp + '.log')
 
-$priorTemp = $env:TEMP
-$priorTmp = $env:TMP
 $priorOut = $env:ICE_CURING_AUDIT_OUT
 try {
-    $env:TEMP = $tmpDir
-    $env:TMP = $tmpDir
     $env:ICE_CURING_AUDIT_OUT = $outDir
     & $MatlabPath -wait -nosplash -sd $independentRoot -batch "run_curing_driver_audit" -logfile $logFile
     $code = $LASTEXITCODE
@@ -31,7 +27,5 @@ try {
     }
     Write-Output "AUDIT PASS: $outDir"
 } finally {
-    $env:TEMP = $priorTemp
-    $env:TMP = $priorTmp
     $env:ICE_CURING_AUDIT_OUT = $priorOut
 }

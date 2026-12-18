@@ -1,5 +1,13 @@
 # 更新与升级公告
 
+## 2026-12-18 — 修复 MATLAB 启动环境并复核带载更新
+
+**已修复。** [R2024b 主入口](independent_simulation/run_R2024b.ps1)等 9 个 PowerShell 启动脚本继承 Windows 用户临时目录。此前一次 5201 失败期间，MathWorks Service Host 记录了跨盘移动通信目录失败和许可服务注册超时。
+
+**已验证。** MATLAB MCP 与独立 R2024b 进程对 6 个文件的 `checkcode` 结果一致，共 10 条提示。主入口 4 组离线检查通过。使用只改 MAT 保存位置的临时副本构建并回读 B15、B1 5 s、B25 三套预设，发射计数、64 元孔径、接收与重建事件及最终停止命令均符合脚本定义。详见[交接记录](handoff.md)。
+
+**验证范围。** 复测时已有 MATLAB 和 Service Host 运行，尚未验证重启电脑后的首次启动。未运行 VSX、硬件或声热求解器。历史日志中的电压和故障记录仅适用于当次实验，探头声压、温升及固化阈值仍为 unknown。
+
 ## 2026-12-18 — 再次同步 ICE_AG 主分支
 
 **已同步。** 合并 ICE_AG `764d63f`，引入 [带载校准方案](docs/verasonics/loaded_bench_protocol_2026-12-17.md)、[直达复测步骤](docs/verasonics/loaded_bench_steps_2026-12-18.md)、3 套 6 MHz 校准预设、3 个诊断或台架脚本，以及 [12 月 17 日](results/loaded_bench_2026-12-17/README.md)和 [12 月 18 日](results/loaded_bench_2026-12-18/README.md)的带载日志。焦深 20 mm 为 assumed，阻抗占位与实际声学输出仍待标定。保留当前主分支的 [自研探头设计](docs/ice_probe_design.md)。

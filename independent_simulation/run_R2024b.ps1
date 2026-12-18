@@ -18,11 +18,8 @@ $ErrorActionPreference = 'Stop'
 if ($null -eq $Angles -or $Angles.Count -eq 0) { throw 'Angles must not be empty.' }
 if (-not (Test-Path -LiteralPath $MatlabPath)) { throw "MATLAB not found: $MatlabPath" }
 $independentRoot = $PSScriptRoot
-$independentTmp = Join-Path $independentRoot 'tmp'
 $independentOut = Join-Path $independentRoot 'results'
-New-Item -ItemType Directory -Force $independentTmp,$independentOut | Out-Null
-$priorTemp = $env:TEMP
-$priorTmp = $env:TMP
+New-Item -ItemType Directory -Force $independentOut | Out-Null
 $batch = "assert(strcmp(version('-release'),'2024b'),'Use MATLAB R2024b'); run_independent_tests; run_independent_demo;"
 $logName = 'run_R2024b.log'
 switch ($Task) {
@@ -44,12 +41,5 @@ switch ($Task) {
         $logName = 'run_R2024b_steered-focus-validate.log'
     }
 }
-try {
-    $env:TEMP = $independentTmp
-    $env:TMP = $independentTmp
-    & $MatlabPath -wait -nosplash -sd $independentRoot -batch $batch -logfile (Join-Path $independentOut $logName)
-    if ($LASTEXITCODE -ne 0) { throw "Independent simulation failed; MATLAB exit code: $LASTEXITCODE" }
-} finally {
-    $env:TEMP = $priorTemp
-    $env:TMP = $priorTmp
-}
+& $MatlabPath -wait -nosplash -sd $independentRoot -batch $batch -logfile (Join-Path $independentOut $logName)
+if ($LASTEXITCODE -ne 0) { throw "Independent simulation failed; MATLAB exit code: $LASTEXITCODE" }

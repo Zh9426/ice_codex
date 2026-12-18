@@ -43,7 +43,7 @@ report = run_independent_demo
 & 'H:/print_transducer/independent_simulation/run_R2024b.ps1'
 ```
 
-PowerShell 入口默认使用 `C:/Program Files/MATLAB/R2024b/bin/matlab.exe`，检查版本后先测试再运行；TEMP/TMP 临时指向本目录，结束时恢复。无需运行根目录的 startup_ice，也不要对整个仓库执行 addpath(genpath(...))。函数入口临时添加本目录，结束后恢复 MATLAB path，不调用 savepath。
+PowerShell 入口默认使用 `C:/Program Files/MATLAB/R2024b/bin/matlab.exe`，检查版本后先测试再运行。各启动脚本继承 Windows 用户的 `TEMP` 和 `TMP`，日志与结果写入各任务指定目录。可用 `./run_R2024b.ps1 -Task steered-focus-validate` 验证启动与输入检查，任务只检查几何、元数据、输出路径和焦深。无需运行根目录的 startup_ice，也不要对整个仓库执行 addpath(genpath(...))。函数入口临时添加本目录，结束后恢复 MATLAB path，不调用 savepath。
 
 ## 目录
 

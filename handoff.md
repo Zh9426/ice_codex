@@ -1,3 +1,11 @@
+# 2026-12-18：MATLAB 通信修复和 ICE_AG 更新复核
+
+- 本机 5201 发生时，MathWorks Service Host 日志记录了 6 次将用户目录下的 `mwEndpointRegistry` 移到仓库临时目录失败（Error 5），随后 `EntitlementSelectionService` 注册超时。此前用于排障的仓库临时目录覆盖也会引入这个问题。已移除 9 个启动脚本的 `TEMP/TMP` 覆盖，验证替身从复现跨盘改写变为继承原值，9 个脚本均通过 PowerShell 语法检查。
+- 本机 MATLAB R2024b Update 2 的 MCP 独立会话许可检查、计算及分析通过。另启 3 个批处理进程，分别完成 `independent_simulation/run_R2024b.ps1 -Task steered-focus-validate` 的 4 组检查、6 个文件的 `checkcode` 和 3 个预设的离线构建回读。复测期间手动会话和 Service Host 已运行，冷启动仍待独立验证。用户环境、MCP、厂商包及日志可能无法跨电脑复用。
+- 6 个文件共 10 条提示。3 套预设各有 1 条 `clear all` 性能提示，`ice_check_probe.m` 无提示，`ice_dump_post_run.m` 第 162 行有 1 条冗余赋值提示。[台架命令本](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m)有 5 条日期函数提示和 1 条文件名提示。仓库归档名含连字符，实验包使用 `draft.m`。另查到[诊断脚本](verasonics/curing_mode/diagnostics/ice_dump_post_run.m)在故障查询前直接取 `TPC(1).highVoltageLimit`，若 VSX 提前退出且该字段尚未建立，脚本会在输出故障原因前中断。
+- 临时副本仅改 MAT 保存目录。B15 1 s、B1 5 s、B25 1 s 分别为 7300、25000、18200 发，名义时长分别为 1.0001、5.0000、1.0010 s。回读确认 `simulateMode=1`、初始请求 1.6 V、64 元启用、无接收或重建事件、末事件为 `stop`。MCP 二次回读确认这三份离线 MAT 的 TPC 均缺少 `highVoltageLimit`，VSX 运行后是否已建立该字段取决于运行阶段。本轮未启动 VSX 或实机。
+- 12 月 18 日三份历史日志共 11 次启动，9 次写出结束标记。[A1 5 s](results/loaded_bench_2026-12-18/loaded_bench_formal_20261218_163309.txt#L92) 在 25 V 时记录 1 个完整批次，[B25 1 s](results/loaded_bench_2026-12-18/loaded_bench_formal_20261218_163636.txt#L35) 在 9 V 时记录 0 个完整批次。两者均报告 `id=tpc` 和 `0x013E2000`，前者 `hwFault=0`，后者为 1。判读须同时查看结束标记、批次和 HAL 故障记录。批次计数只反映软件回调进度，错误位物理含义、探头复阻抗、声压、温升及固化阈值仍为 unknown。依据与手册版本见下节。
+
 # 2026-12-18：再次同步 ICE_AG 主分支
 
 - 本仓库已先快进至 `05f3e4c`，保留 [自研 ICE 双阵列探头设计](docs/ice_probe_design.md)，并合并 ICE_AG `764d63f` 的五个新提交，完整保留双方交接历史。
