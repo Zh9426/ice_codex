@@ -2,6 +2,8 @@
 
 [返回分阶段需求](../README.md)
 
+[双矩阵头端 CAD 与交棱余量](cad/dual_layout.md)记录 12×8 表面布局、内部干涉条件及备选布置。
+
 [SOLIDWORKS 第一课](cad/README.md)从圆柱和两次拉伸切除认识双声窗。
 
 出差前先看[仿真前准备单](preparation.md)，明确机械粗定位、矩阵局部扫焦和厂家会谈所需资料。

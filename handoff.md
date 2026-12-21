@@ -1,3 +1,8 @@
+# 2026-12-21：相邻双矩阵头端布局与交棱余量
+
+- 后续直接用 SOLIDWORKS 完成工程设计和验证，优先说明结果与需决策的取舍。[双矩阵评估件](probe_design/01_principles/cad/dual_layout.md)保留原件，新增两面各 12×8。API 回读 193 个实体并核对 192 个位置与尺寸，已检查预览。
+- synthetic 外径 3.5 mm、声窗长 6 mm 时，每侧余量约 0.056 mm。两块全宽直角模块均向内超过该值将发生交棱干涉。实际内部结构未建，需厂家提供剖面和封边。先比较交棱避让和轴向错位，再定阵列。
+
 # 2026-12-21：SOLIDWORKS 第一课，双平面头端教学件
 
 - [教学说明与预览](probe_design/01_principles/cad/README.md)及[原生零件](probe_design/01_principles/cad/ICE_L01.SLDPRT)已保存。SOLIDWORKS 2025 SP5 教育版回读为一个实体，圆柱及两次切除，两个面的面积除以 6 mm 均得宽约 2.461 mm。已查看导出预览。
