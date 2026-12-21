@@ -1,3 +1,8 @@
+# 2026-12-21：阶段 01 相邻双声窗候选方案
+
+- [需求表与草图解读](probe_design/01_principles/requirements.md)优先于旧同侧串列设想。成像二维矩阵，固化保留单阵元宽场、矩阵宽场与矩阵电子聚焦，另列单阵元定焦备选。两面夹角和阵元数未定。
+- [截面示意](probe_design/01_principles/figures/adjacent_windows.svg)按外凸相邻面假设。直角对称例仅为几何计算，无声场或硬件验证。下一步明确是否允许转动、目标区域和可用外形，再比较共同工作区。原理课程仍从厚度振动接续。
+
 # 2026-12-14：阶段 01 第一讲，单阵元的压电收发
 
 - 在 `codex/ice-probe-design` 继续读[原理第一讲](probe_design/01_principles/principles.md)与[剖面图](probe_design/01_principles/figures/element_section.svg)。用厂家 5A、5H 两个牌号和 synthetic 条件解释自由、短路、开路及电容负载。已用 PowerShell 复算电荷、电容及电压，检查 SVG XML 与本地链接。低频算例不用于 MHz 选材或预测声输出。

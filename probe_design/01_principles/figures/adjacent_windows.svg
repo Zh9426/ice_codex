@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
+<title>相邻外凸声窗的横截面与同一目标的偏角</title>
+<defs>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#334759"/></marker>
+ <style>text{font:17px 'Microsoft YaHei',sans-serif;fill:#233849}.h{font-size:21px;font-weight:bold}.i{fill:#146594}.c{fill:#a44e15}</style>
+</defs>
+<rect width="900" height="430" fill="#fafcfd"/>
+<text class="h" x="27" y="36">沿导管轴看头端　｜　外法线夹角 90° 的假设例</text>
+<path d="M65 220H265V390H65Z" fill="#e0e7ed" stroke="#9baebd"/>
+<path d="M96 220H234" stroke="#146594" stroke-width="9"/>
+<path d="M265 242V368" stroke="#bc5b1d" stroke-width="9"/>
+<path d="M165 220V64 M265 305H475" stroke="#334759" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M165 220L395 90" stroke="#146594" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="M265 305L395 90" stroke="#bc5b1d" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="M165 162A58 58 0 0 1 215.5 191.5 M295 255.4A58 58 0 0 1 323 305" fill="none" stroke="#334759" stroke-width="2"/>
+<circle cx="395" cy="90" r="6" fill="#172f44"/>
+<text x="408" y="86">目标 P</text>
+<text class="i" x="65" y="87">成像法线</text><text class="c" x="375" y="333">固化法线</text>
+<text class="i" x="196" y="155">θi</text><text class="c" x="328" y="273">θc</text>
+<text class="i" x="131" y="253">成像矩阵</text><text class="c" x="180" y="311">固化窗</text>
+<circle cx="165" cy="220" r="5" fill="#173047"/><circle cx="265" cy="305" r="5" fill="#173047"/>
+<text x="111" y="366">头端内部</text>
+<g transform="translate(510 109)">
+ <text class="h" x="0" y="0">同一目标需要两条可用声路</text>
+ <text x="0" y="44">实线箭头为两窗朝外的法线。</text>
+ <text x="0" y="76">虚线从各声窗中心指向同一点。</text>
+ <text x="0" y="123">交棱在两窗中心之间，两条法线</text>
+ <text x="0" y="155">向外分开。图中两侧需要的偏角</text>
+ <text x="0" y="187">都大于 45°。</text>
+ <text x="0" y="243">虚线只表示几何方向，能否成像</text>
+ <text x="0" y="275">或有效照射还要看实际声场。</text>
+</g>
+</svg>
