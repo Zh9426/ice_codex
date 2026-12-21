@@ -1,3 +1,8 @@
+# 2026-12-21：声空化候选材料资料与补测分工
+
+- 优先了解组内另一款候选材料。[资料清单与补测分工](probe_design/01_principles/ink_data.md)及[逐次记录表](probe_design/01_principles/ink_trials.csv)已整理。机制和低阈值为口述待核，未取得数据或开展实验。
+- 先收同批成功和失败记录、声场标定及判据，再确定候选频率和打印要求。成像单独作用、空化与固化分开评价。
+
 # 2026-12-21：国内外 ICE 结构调研与左心耳打印双窗比较
 
 - [调研索引](probe_design/01_principles/survey/README.md)串联产品、论文、11 件专利公开与布局图。[厂家会谈单](probe_design/01_principles/vendor_brief.md)新增同段和分段并列表。
