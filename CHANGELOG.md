@@ -1,5 +1,9 @@
 # 更新与升级公告
 
+## 2026-12-21 — 限定双窗 CAD 尺寸结论的适用范围
+
+新增[商品规格、研究原型与双窗尺寸反算](probe_design/01_principles/size_basis.md)。既有 3.50 mm 外径和 6 mm 窗长只用于该 CAD，保留原模型。按同截面直角几何复核等宽上界和轴向分段净长，未验证实际可通过外径、内部装配或声学性能。
+
 ## 2026-12-21 — 左心耳场景与径向分组对照
 
 新增[分析](probe_design/01_principles/laa_control.md)、[脚本](probe_design/01_principles/scripts/radial_groups.py)与[结果表](probe_design/01_principles/results/radial_groups.csv)。沿用 synthetic 瑞利积分，比较 2.5、5 MHz 和 3–20 mm 离散目标的相对幅值。已核对上界、镜像与积分加密。仅改变矩形阵元控制分组，不代表实体环阵、全场精度或临床验证。

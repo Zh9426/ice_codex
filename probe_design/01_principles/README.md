@@ -2,6 +2,8 @@
 
 [返回分阶段需求](../README.md)
 
+下一版外形依据[现有产品与需求反推尺寸](size_basis.md)，旧 CAD 仅作几何算例。
+
 [双矩阵头端 CAD 与交棱余量](cad/dual_layout.md)记录 12×8 表面布局、内部干涉条件及备选布置。
 
 [SOLIDWORKS 第一课](cad/README.md)从圆柱和两次拉伸切除认识双声窗。
