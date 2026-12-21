@@ -1,5 +1,9 @@
 # 更新与升级公告
 
+## 2026-12-21 — 左心耳场景与径向分组对照
+
+新增[分析](probe_design/01_principles/laa_control.md)、[脚本](probe_design/01_principles/scripts/radial_groups.py)与[结果表](probe_design/01_principles/results/radial_groups.csv)。沿用 synthetic 瑞利积分，比较 2.5、5 MHz 和 3–20 mm 离散目标的相对幅值。已核对上界、镜像与积分加密。仅改变矩形阵元控制分组，不代表实体环阵、全场精度或临床验证。
+
 ## 2026-12-21 — 增加结构打印的三轴截线比较
 
 [计算说明](probe_design/01_principles/point_scan.md)、[脚本](probe_design/01_principles/scripts/point_scan.py)和[表格](probe_design/01_principles/results/point_scan.csv)沿用 synthetic 瑞利积分，比较 2.5、5 MHz 及 3–15 mm 设计距离。新增宽度在轴线峰处取值，旧表仍按设计平面。积分加密后峰位最大差 0.025 mm，未验证全域最大值、电功率与成形尺寸。
