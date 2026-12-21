@@ -1,5 +1,9 @@
 # 更新与升级公告
 
+## 2026-12-21 — 增加结构打印的三轴截线比较
+
+[计算说明](probe_design/01_principles/point_scan.md)、[脚本](probe_design/01_principles/scripts/point_scan.py)和[表格](probe_design/01_principles/results/point_scan.csv)沿用 synthetic 瑞利积分，比较 2.5、5 MHz 及 3–15 mm 设计距离。新增宽度在轴线峰处取值，旧表仍按设计平面。积分加密后峰位最大差 0.025 mm，未验证全域最大值、电功率与成形尺寸。
+
 ## 2026-12-21 — 相邻双窗的四种振源初筛
 
 新增[瑞利积分脚本](probe_design/01_principles/scripts/layout_screen.py)、[初筛说明](probe_design/01_principles/layout_screen.md)与[数值表](probe_design/01_principles/results/layout_screen.csv)。沿用 demo_config 的 synthetic 0.30 mm 节距、1500 m/s 与 2.5 MHz，另算 5 MHz 对照。仅计算稳态相对声压截面和 1–25 mm 轴线。基准 15 mm 面加密积分最大幅值差小于 0.000451，部分宽度和近端峰截断。未验证全场、实际功率、温升或固化，不改变历史求解器。

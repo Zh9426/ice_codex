@@ -1,3 +1,8 @@
+# 2026-12-21：结构打印优先研究可移动局部焦点
+
+- [扫点分析](probe_design/01_principles/point_scan.md)与[厂家会谈单](probe_design/01_principles/vendor_brief.md)已更新。主线为单元定焦机械扫点与矩阵电子扫点，宽场保留对照。旋转加轴移仅覆盖固定半径柱面，任意空间轨迹需另有径向控制。
+- 已复算 16 组双积分密度的三轴截线。短距 5 MHz 单元例仍有约 2.22 mm 轴向宽度。上轮宽场中心下降可由孔径和相位解释，输入电功率 unknown。下一步确定目标距窗范围、轨迹及允许线宽，索取实测三轴场。未验证打印或硬件。
+
 # 2026-12-21：四种固化振源初筛与厂家会谈
 
 - 用户与老师将近期重点调整到振源排列与工程可行性，材料和背衬工艺交厂家建议。见[初筛](probe_design/01_principles/layout_screen.md)、[会谈单](probe_design/01_principles/vendor_brief.md)和[结果表](probe_design/01_principles/results/layout_screen.csv)。
