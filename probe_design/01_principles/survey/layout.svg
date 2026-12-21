@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 478" width="1060" height="478" role="img">
+<title>同段相邻面与分段双窗的几何比较</title>
+<desc>左图为直角双窗横截面，右图为双窗沿轴展开，两图采用不同标尺。假设孔径未含封装。</desc>
+<rect width="1060" height="478" fill="#f5f8fc"/>
+<g font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#183346">
+<text x="28" y="40" font-size="22" font-weight="bold">A　同段相邻面 · 横截面</text>
+<text x="450" y="40" font-size="22" font-weight="bold">B　轴向分段 · 两个面展开</text>
+<path d="M415 24V450" stroke="#c2d1df"/>
+<circle cx="200" cy="233" r="144.107" fill="white" stroke="#92abc0" stroke-dasharray="6 4" stroke-width="2"/>
+<path d="M95 134.3H305" stroke="#087d83" stroke-width="8"/>
+<path d="M95 134.3V331.7" stroke="#ca6127" stroke-width="8"/>
+<path d="M305 134.3L95 331.7" stroke="#39536b" stroke-width="2"/>
+<text x="136" y="121" fill="#087d83">成像 2.50</text>
+<text transform="translate(80 280) rotate(-90)" fill="#b34c19">固化 2.35</text>
+<text transform="translate(155 302) rotate(-43.23)">下界 3.43 mm</text>
+<text x="28" y="419">两外缘之间的距离决定直径下界</text>
+<text x="28" y="447">虚线圆仅包住两条线段，未计厚度</text>
+<rect x="464" y="100" width="330" height="125" rx="2" fill="#d7eeef" stroke="#087d83" stroke-width="2"/>
+<rect x="844" y="243" width="177.5" height="117.5" rx="2" fill="#ffe6d6" stroke="#ca6127" stroke-width="2"/>
+<path d="M629 85V383M932.75 85V383" stroke="#60788a" stroke-dasharray="5 5"/>
+<path d="M629 85H932.75M794 230H844M794 223V237M844 223V237" stroke="#39536b" stroke-width="2"/>
+<text x="781" y="77" text-anchor="middle">中心差 6.075 mm</text>
+<text x="629" y="171" text-anchor="middle" fill="#07575d" font-weight="bold">成像 6.60 × 2.50</text>
+<text x="819" y="214" text-anchor="middle">g</text>
+<text x="933" y="295" text-anchor="middle" fill="#974215" font-weight="bold">固化 12 × 8</text>
+<text x="933" y="320" text-anchor="middle" fill="#974215">3.55 × 2.35</text>
+<path d="M464 339h50" stroke="#183346" stroke-width="4"/>
+<text x="464" y="366">1 mm</text>
+<text x="450" y="419">图示假设 g = 1 mm，沿轴总跨度 11.15 mm</text>
+<text x="450" y="447">滚转保留轴向坐标，换面后仍需补偿中心差</text>
+</g></svg>

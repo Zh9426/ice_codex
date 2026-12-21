@@ -1,3 +1,9 @@
+# 2026-12-21：国内外 ICE 结构调研与左心耳打印双窗比较
+
+- [调研索引](probe_design/01_principles/survey/README.md)串联产品、论文、11 件专利公开与布局图。[厂家会谈单](probe_design/01_principles/vendor_brief.md)新增同段和分段并列表。
+- 用论文 6.60 × 2.50 mm 成像占位和 synthetic 12 × 8 固化阵复算，直角同段零余量直径下界约 3.43 mm，完全分段零间隔中心差 5.075 mm。仅作几何筛选。未修改 CAD 或声场模型。
+- 下一步获取现有导管外形、厂家带公差剖面和临床通路范围，对比同段交棱空间与分段平移补偿。材料输送是否共管、工作距离和打印指标 unknown。
+
 # 2026-12-21：外径与头端长度为设计变量
 
 - 用户明确按现有探头和实际需求定尺寸。见[产品参照与反算](probe_design/01_principles/size_basis.md)及[厂家会谈单](probe_design/01_principles/vendor_brief.md)。Ø3.5 × 12 mm、6 mm 声窗与双 12×8 仅为旧算例，交棱干涉不能外推到所有设计。
