@@ -1,5 +1,9 @@
 # 更新与升级公告
 
+## 2026-12-21 — 相邻双窗的四种振源初筛
+
+新增[瑞利积分脚本](probe_design/01_principles/scripts/layout_screen.py)、[初筛说明](probe_design/01_principles/layout_screen.md)与[数值表](probe_design/01_principles/results/layout_screen.csv)。沿用 demo_config 的 synthetic 0.30 mm 节距、1500 m/s 与 2.5 MHz，另算 5 MHz 对照。仅计算稳态相对声压截面和 1–25 mm 轴线。基准 15 mm 面加密积分最大幅值差小于 0.000451，部分宽度和近端峰截断。未验证全场、实际功率、温升或固化，不改变历史求解器。
+
 ## 2026-12-11 — 同步 ICE_AG 主分支
 
 **已同步。** 合并 ICE_AG `2507edb`，引入 [Profile 1 全 64 元驱动](docs/verasonics/all64_high_power_driver_2026-11-23.md)、[12 套短时和 60 s 台架预设](verasonics/curing_mode/bench_presets/README.md)、[D1–D7 诊断脚本](verasonics/curing_mode/diagnostics/README.md)和 [Simulator 及空载实机记录](docs/verasonics/bench_simulator_test_2026-12-09.md)。频率以 MHz、PRI 以 μs、电压以 V 记录。20 mm 焦深为 assumed，50 Ω 为未标定占位。同步沿用 Vantage NXT 脚本和原始日志。

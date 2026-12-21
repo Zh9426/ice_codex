@@ -1,3 +1,9 @@
+# 2026-12-21：四种固化振源初筛与厂家会谈
+
+- 用户与老师将近期重点调整到振源排列与工程可行性，材料和背衬工艺交厂家建议。见[初筛](probe_design/01_principles/layout_screen.md)、[会谈单](probe_design/01_principles/vendor_brief.md)和[结果表](probe_design/01_principles/results/layout_screen.csv)。
+- 已计算两个孔径及分组候选。12×8、2.5 MHz、15 mm 的矩阵聚焦例轴线峰在 4.5 mm。加密积分对照只覆盖基准目标面。全部 synthetic，未验证绝对输出、热、固化或封装。复算需 Python 3、NumPy、Pillow 和 Windows 微软雅黑，跨机解释器路径可能不同。
+- 下一步拿到两窗净尺寸、独立组数、目标区域和厂家声场后更新排布。原理课可按需接续。
+
 # 2026-12-21：旋转切换与图像选点映射候选
 
 - [阶段 01 需求](probe_design/01_principles/requirements.md)补充先成像、旋转头端、照射、转回复查的柱坐标与三维配准方法。固定姿态的共同工作区限制只适用于原位方案。静态几何例已复算，实际转轴、头端位姿、目标运动及声场均未验证。
