@@ -1,3 +1,8 @@
+# 2026-12-21：初步采用机械粗定位与矩阵局部扫焦
+
+- [仿真前准备单](probe_design/01_principles/preparation.md)记录当前路线。扩大覆盖或恢复聚焦质量时考虑机械调整，换姿态后重新配准，机械动作触发阈值 unknown。先准备打印任务图、双窗尺寸图及厂家数据表。
+- 本机可见 MATLAB R2024a 安装记录及 independent_simulation/dependencies/k-wave-1.4.1/ 源码，跨机可用性与许可待核。本轮未安装软件或运行仿真。下一步按[会谈单](probe_design/01_principles/vendor_brief.md)核对净孔径、分组和样件数据。
+
 # 2026-12-21：首个场景明确为 ICE 引导左心耳封堵
 
 - [场景与控制对照](probe_design/01_principles/laa_control.md)区分开口尺寸、组织厚度与声窗工作距离。20 mm 仅估算。后续先比较开口附近结构与腔内填充所需的轨迹及头端姿态，动脉瘤待细分。
