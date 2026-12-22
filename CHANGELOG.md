@@ -1,5 +1,9 @@
 # 更新与升级公告
 
+## 2026-12-22 — 新增材料合格区间与轴线区外声压比较
+
+[设计说明](probe_design/01_principles/ink_design.md)、[MATLAB 脚本](probe_design/01_principles/scripts/axis_selectivity.m)和[结果表](probe_design/01_principles/results/axis_selectivity.csv)沿用 point_scan 的 synthetic 2A 稳态瑞利积分。2.5、5 MHz，设计深度 3、5、10、15 mm，搜索 1–25 mm 轴线，比较距中心至少 0.5 或 1 mm 的最大幅值与中心之比。已复核 8 组原值及两档积分和采样，32 行比值最大变化 0.002355。保留旧表口径，未建三维区外、气泡或反应模型，无实测固化结论。
+
 ## 2026-12-21 — 限定双窗 CAD 尺寸结论的适用范围
 
 新增[商品规格、研究原型与双窗尺寸反算](probe_design/01_principles/size_basis.md)。既有 3.50 mm 外径和 6 mm 窗长只用于该 CAD，保留原模型。按同截面直角几何复核等宽上界和轴向分段净长，未验证实际可通过外径、内部装配或声学性能。

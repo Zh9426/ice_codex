@@ -1,3 +1,8 @@
+# 2026-12-22：用材料压力区间筛选固化矩阵
+
+- [材料到阵列](probe_design/01_principles/ink_design.md)给出目标下限、区外上限与声压比的必要条件。MATLAB R2024a 批处理运行 [axis_selectivity.m](probe_design/01_principles/scripts/axis_selectivity.m)，8 组旧 2A 算例对照通过，[32 行结果](probe_design/01_principles/results/axis_selectivity.csv)中两档加密最大比值变化 0.002355。MATLAB MCP 本次超时，本机安装路径跨机可能不同。
+- synthetic 5 MHz、设计 5 mm 的轴线峰在 4.2125 mm，若以峰为中心、半宽 0.5 mm，区外/中心为 0.967。仅为轴线筛选，未测材料，未验证全域。下一步先按[实验计划](probe_design/01_principles/ink_plan.md)对照样品实际剖面与声束，保持几何、频率与阵元数可变。
+
 # 2026-12-22：从材料参数到体模的分步验证
 
 - [实验计划](probe_design/01_principles/ink_plan.md)给出参数来源、透射测量、标定、跨频成败比较、三维成形与复查、流动体模的变量和分析方法。核对原 39 列模板、本地链接及本机随包手册。未操作设备。
