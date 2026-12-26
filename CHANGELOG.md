@@ -1,5 +1,9 @@
 # 更新与升级公告
 
+## 2026-12-26 — 6 mm 摩尔透镜有限厚度与网格加密
+
+[第二轮报告](research/moire_acoustic_lens/reports/6mm摩尔透镜三维全波验证.md)和[工况表](research/moire_acoustic_lens/results/fine/summary.csv)新增 4 MHz、6 mm、k-Wave MATLAB 1.4.1 导出与独立 CUDA v1.3 求解。使用任务给定 assumed 水和材料、synthetic 面源。双片 45° 加密至 37 µm，保留出射观测盒域峰和 Z≥5 mm 辅助峰。相位薄板的离散传播可以复现，但当前双片浮雕的强峰靠近出射面，触边区宽度不完整。不同网格下体素化结构存在差异，未证明近场收敛、真实固体性能或固化效果。[复现与限制](research/moire_acoustic_lens/theory/全波细网格复现.md)
+
 ## 2026-12-26 — 单阵元旋转摩尔透镜离线研究
 
 新增[独立模块](research/moire_acoustic_lens/README.md)、[方法与指标](research/moire_acoustic_lens/theory/方法与指标.md)和[逐阶段记录](research/moire_acoustic_lens/CHANGELOG.md)。使用任务给定 assumed 水和孔径、synthetic 1 mm/s 峰值振速，MATLAB 空间核角谱法及 k-Wave 1.4.1 流体对照。默认 6 mm、4 MHz，±12 mm、深 0.25–32 mm；轴向 45° 设计 15 mm，域峰约 11 mm。三片理想定位与区外声压筛选见[汇总](research/moire_acoustic_lens/results/path_summary.csv)。小孔径峰排序、边界截断和实体假设见[微型化](research/moire_acoustic_lens/reports/ICE微型化可行性分析.md)。未验证弹性实体、硬件和材料固化。保留原阵列模型、结果与驱动。

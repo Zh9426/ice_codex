@@ -1,3 +1,8 @@
+# 2026-12-26：6 mm 摩尔声透镜 CUDA 加密
+
+- 先看[第二轮报告](research/moire_acoustic_lens/reports/6mm摩尔透镜三维全波验证.md)，再使用首轮轨迹。理想双片 45° 的域峰在 11.1 mm，但浮雕双片的更强峰出现在出射面附近。三片仅验证一个离轴点，不能直接沿用首轮零隙角度表。后续先优化有限厚度下的相位、间隙与区外声压。
+- [复现说明](research/moire_acoustic_lens/theory/全波细网格复现.md)区分本机 CUDA 及 k-Wave 依赖与随 Git 同步的结果表。原始场在模块 tmp/fine 下，其他电脑需重算。未更改 MATLAB 安装及硬件配置。
+
 # 2026-12-26：单阵元与旋转摩尔声透镜
 
 - 从 [README](research/moire_acoustic_lens/README.md) 进入。[三片方案](research/moire_acoustic_lens/reports/三自由度扫焦可行性分析.md)在零隙水中一个非轴点测得有限差分秩 3。125 个 1 mm 间隔目标均落在 0.5 mm 误差内，区外声压低于目标 95% 的有 0 个。该假设比值未标定。3、4 mm 孔径近场峰竞争，先看[圆环复核](research/moire_acoustic_lens/results/rings.csv)，不要只读粗网格。

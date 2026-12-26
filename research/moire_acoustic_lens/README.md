@@ -2,6 +2,8 @@
 
 2026-12-26 · MATLAB R2024a Update 9 · synthetic，离线连续波 · [阶段日志](CHANGELOG.md)
 
+**第二轮更新**　[6 mm 浮雕透镜三维全波验证](reports/6mm摩尔透镜三维全波验证.md)给出与下方第一轮薄板不同的结果。45° 双片实体流体模型的近场峰突出，三片代表点也未复现零隙定位。先查[工况表](results/fine/summary.csv)和[复现说明](theory/全波细网格复现.md)。新增 GPU 入口为 `run_fine_kwave`，独立于下方 CPU 流程。已下载仓库的电脑可执行 `setup_lens; check_fine; fine_plots` 复核并重绘结果，无需下载求解器。
+
 **结论**　双片可以调深或扫向。将两个功能合成到三片独立旋转的板上，理想水中小范围内可以控制三个坐标。当前最明显的困难是纵向选择性和小孔径竞争峰。建议保留为简单覆盖、近距离台架研究备选，精密三维打印继续以矩阵方案作主对照。
 
 ![声场对比](figures/fields.png)
@@ -19,7 +21,7 @@ L = run_lateral_moire;
 T = run_custom_path([-1 0 9;0 0 9;1 0 9;0 0 28;0 0 0]);
 run_figures
 run_interactive_demo
-% 完整重算含附加验证、三维轨迹、动画与 k-Wave
+% 第一轮完整重算含附加验证、三维轨迹、动画与 k-Wave
 run_all
 ~~~
 
