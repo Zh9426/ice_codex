@@ -1,3 +1,8 @@
+# 2026-12-26：单阵元与旋转摩尔声透镜
+
+- 从 [README](research/moire_acoustic_lens/README.md) 进入。[三片方案](research/moire_acoustic_lens/reports/三自由度扫焦可行性分析.md)在零隙水中一个非轴点测得有限差分秩 3。125 个 1 mm 间隔目标均落在 0.5 mm 误差内，区外声压低于目标 95% 的有 0 个。该假设比值未标定。3、4 mm 孔径近场峰竞争，先看[圆环复核](research/moire_acoustic_lens/results/rings.csv)，不要只读粗网格。
+- MATLAB R2024a CPU 分项运行含 k-Wave 1.4.1。依赖和 tmp 切片可能不随电脑同步。指定手册目录本机缺失，本轮未操作设备。下一步优先对照相同可用孔径、距离和功率下的矩阵与三片区外声压，再验证实体层距、剪切与材料窗口。
+
 # 2026-12-22：用材料压力区间筛选固化矩阵
 
 - [材料到阵列](probe_design/01_principles/ink_design.md)给出目标下限、区外上限与声压比的必要条件。MATLAB R2024a 批处理运行 [axis_selectivity.m](probe_design/01_principles/scripts/axis_selectivity.m)，8 组旧 2A 算例对照通过，[32 行结果](probe_design/01_principles/results/axis_selectivity.csv)中两档加密最大比值变化 0.002355。MATLAB MCP 本次超时，本机安装路径跨机可能不同。

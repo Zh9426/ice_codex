@@ -1,5 +1,9 @@
 # 更新与升级公告
 
+## 2026-12-26 — 单阵元旋转摩尔透镜离线研究
+
+新增[独立模块](research/moire_acoustic_lens/README.md)、[方法与指标](research/moire_acoustic_lens/theory/方法与指标.md)和[逐阶段记录](research/moire_acoustic_lens/CHANGELOG.md)。使用任务给定 assumed 水和孔径、synthetic 1 mm/s 峰值振速，MATLAB 空间核角谱法及 k-Wave 1.4.1 流体对照。默认 6 mm、4 MHz，±12 mm、深 0.25–32 mm；轴向 45° 设计 15 mm，域峰约 11 mm。三片理想定位与区外声压筛选见[汇总](research/moire_acoustic_lens/results/path_summary.csv)。小孔径峰排序、边界截断和实体假设见[微型化](research/moire_acoustic_lens/reports/ICE微型化可行性分析.md)。未验证弹性实体、硬件和材料固化。保留原阵列模型、结果与驱动。
+
 ## 2026-12-22 — 新增材料合格区间与轴线区外声压比较
 
 [设计说明](probe_design/01_principles/ink_design.md)、[MATLAB 脚本](probe_design/01_principles/scripts/axis_selectivity.m)和[结果表](probe_design/01_principles/results/axis_selectivity.csv)沿用 point_scan 的 synthetic 2A 稳态瑞利积分。2.5、5 MHz，设计深度 3、5、10、15 mm，搜索 1–25 mm 轴线，比较距中心至少 0.5 或 1 mm 的最大幅值与中心之比。已复核 8 组原值及两档积分和采样，32 行比值最大变化 0.002355。保留旧表口径，未建三维区外、气泡或反应模型，无实测固化结论。
